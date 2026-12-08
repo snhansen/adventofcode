@@ -1,5 +1,3 @@
-from math import isqrt
-
 # The string can be divided into segments corresponding to which
 # step created the segment. At step n, the segment with indices 
 #
@@ -12,7 +10,7 @@ from math import isqrt
 #
 # A given index i is created at step
 #
-#   n = floor(sqrt(2*(i - len(seed) + 1)) // 2).
+#   n = floor(sqrt(2*(i - len(seed) + 1)) + 0.5).
 #
 # The letter at index i is therefore
 #
@@ -31,7 +29,7 @@ pw_length = 16
 
 
 def previous_index(i):
-    n = (isqrt(8*(i - len(seed) + 1) - 7) + 1) // 2
+    n = int((2 * (i - len(seed) + 1)) ** 0.5 + 0.5)
     return n - 1 + len(seed) - 1 + n*(n+1)//2 - i
 
 
